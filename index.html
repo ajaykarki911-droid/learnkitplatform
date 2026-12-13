@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LearnKit — Learn science by building it</title>
+<meta name="description" content="LearnKit is a subscription video platform that teaches the grade 9/10 Nepal curriculum through short build-along videos, starting at a fraction of the cost of a kit-based program.">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600;8..60,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="grainbg" aria-hidden="true"></div>
+
+<header class="site-header">
+  <div class="wrap header-row">
+    <a href="index.html" class="brand">
+      <img src="logo.png" alt="LearnKit" class="brand-logo">
+    </a>
+    <nav class="main-nav" aria-label="Primary">
+      <a href="index.html#experiments">Sample lessons</a>
+      <a href="courses.html">Courses</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="index.html#story">Our story</a>
+    </nav>
+    <div class="header-actions">
+      <span id="navAuth"></span>
+    </div>
+    <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="kicker">Grade 9 &amp; 10 · Maths · Science · Social Studies · Nepal</p>
+        <h1>Don't just read the third law.<br>Watch a car prove it, then build one.</h1>
+        <p class="hero-sub">LearnKit pairs a short build-along video with a one-page visual guide for every SEE chapter that has something worth building — no kit to buy, no extra class time to find, just a subscription and a phone.</p>
+        <div class="hero-actions">
+          <a href="pricing.html" class="btn btn-primary">See plans</a>
+          <a href="courses.html" class="btn btn-ghost">Browse courses</a>
+        </div>
+        <ul class="hero-facts">
+          <li><strong>3</strong> subjects covered</li>
+          <li><strong>Rs 299</strong> per month</li>
+          <li><strong>0</strong> kits to buy</li>
+        </ul>
+      </div>
+      <div class="hero-visual">
+        <div class="page-stack" aria-hidden="true">
+          <img src="seismograph.jpg" class="stack-img stack-back" alt="">
+          <img src="paper-plane.jpg" class="stack-img stack-mid" alt="">
+          <img src="balloon-car.jpg" class="stack-img stack-front" alt="A LearnKit lesson guide: Balloon Rocket Car, demonstrating Newton's Third Law">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OUR STORY / PIVOT -->
+  <section class="story" id="story">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Why a video subscription, not a kit</p>
+        <h2>We didn't start here. The people we interviewed got us here.</h2>
+        <p>Our original idea was a Lego-style experiment kit for secondary students — until three rounds of interviews told us that wasn't the gap worth filling.</p>
+      </div>
+      <div class="story-grid">
+        <div class="story-card">
+          <span class="story-tag">From a kit-based learning provider</span>
+          <p>An established Nepali kit-based learning company told us directly: they stop at lower-secondary because secondary schools can't free up class time, between regular periods and morning/evening shift schedules, for kit-based sessions.</p>
+        </div>
+        <div class="story-card">
+          <span class="story-tag">From a school vice principal</span>
+          <p>A vice principal gave us the same answer from the school side — timetables built around two shifts leave no room to add a hands-on block, no matter how good the kit is.</p>
+        </div>
+        <div class="story-card">
+          <span class="story-tag">From grade 9/10 students</span>
+          <p>Three secondary students told us a physical kit wasn't realistic for them either — the cost and the time to sit through a kit session didn't fit their routine. A short video mapped to what they're already studying, on a plan they could afford, was the version they said yes to.</p>
+        </div>
+      </div>
+      <p class="story-conclusion">So LearnKit became a subscription: the same build-a-concept idea, delivered as a video you can watch between classes, tied straight to the grade 9/10 chapter it's teaching.</p>
+    </div>
+  </section>
+
+  <!-- EXPERIMENTS -->
+  <section class="experiments" id="experiments">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Five concepts. Five builds.</h2>
+        <p>A look at the visual guide that sits alongside each build-along video — the same page a student follows while watching.</p>
+      </div>
+
+      <div class="exp-grid">
+
+        <article class="exp-card">
+          <button class="exp-thumb" data-full="balloon-car.jpg" aria-label="Open Balloon Rocket Car page">
+            <img src="balloon-car.jpg" alt="Balloon Rocket Car workbook page">
+            <span class="exp-tape"></span>
+          </button>
+          <div class="exp-body">
+            <span class="exp-tag tag-orange">Newton's Third Law</span>
+            <h3>Balloon Rocket Car</h3>
+            <p>A straw, a balloon and four bottle caps turn into a car that launches itself.</p>
+          </div>
+        </article>
+
+        <article class="exp-card">
+          <button class="exp-thumb" data-full="seismograph.jpg" aria-label="Open Seismograph page">
+            <img src="seismograph.jpg" alt="Build Your Own Seismograph workbook page">
+            <span class="exp-tape"></span>
+          </button>
+          <div class="exp-body">
+            <span class="exp-tag tag-teal">Vibration &amp; waves</span>
+            <h3>Homemade Seismograph</h3>
+            <p>A hanging pen and a pulled paper strip trace the shake of a table.</p>
+          </div>
+        </article>
+
+        <article class="exp-card">
+          <button class="exp-thumb" data-full="paper-plane.jpg" aria-label="Open Paper Plane page">
+            <img src="paper-plane.jpg" alt="Flight Test, Paper Plane That Carries Coins workbook page">
+            <span class="exp-tape"></span>
+          </button>
+          <div class="exp-body">
+            <span class="exp-tag tag-blue">Lift, thrust &amp; drag</span>
+            <h3>Coin‑Carrying Glider</h3>
+            <p>One sheet of paper and five coins, folded to find the balance point.</p>
+          </div>
+        </article>
+
+        <article class="exp-card">
+          <button class="exp-thumb" data-full="electroscope.jpg" aria-label="Open DIY Electroscope page">
+            <img src="electroscope.jpg" alt="DIY Electroscope workbook page">
+            <span class="exp-tape"></span>
+          </button>
+          <div class="exp-body">
+            <span class="exp-tag tag-purple">Static electricity</span>
+            <h3>DIY Electroscope</h3>
+            <p>A jar, a paperclip and foil leaves that visibly repel when a charge is near.</p>
+          </div>
+        </article>
+
+        <article class="exp-card">
+          <button class="exp-thumb" data-full="water-prism.jpg" aria-label="Open Water Prism page">
+            <img src="water-prism.jpg" alt="Make a Water Prism, Splitting White Light workbook page">
+            <span class="exp-tape"></span>
+          </button>
+          <div class="exp-body">
+            <span class="exp-tag tag-pink">Dispersion of light</span>
+            <h3>Water Prism</h3>
+            <p>A glass of water and a tilted mirror split sunlight into a full rainbow.</p>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="how" id="how">
+    <div class="wrap how-grid">
+      <div class="how-copy">
+        <h2>Every lesson follows the same format</h2>
+        <p>One subject, one chapter, one video, one page — mapped directly to the grade 9/10 syllabus.</p>
+      </div>
+      <ol class="how-steps">
+        <li>
+          <span class="step-no">1</span>
+          <div>
+            <h3>Pick a subject and chapter</h3>
+            <p>Maths, Science or Social Studies, filtered by grade 9 or grade 10, matching the syllabus unit it belongs to.</p>
+          </div>
+        </li>
+        <li>
+          <span class="step-no">2</span>
+          <div>
+            <h3>Watch the build-along video</h3>
+            <p>A short video walks through building or demonstrating the concept — no separate app, just press play.</p>
+          </div>
+        </li>
+        <li>
+          <span class="step-no">3</span>
+          <div>
+            <h3>Follow the one-page guide</h3>
+            <p>A printable visual summary of materials and steps, for re-doing the build without rewatching.</p>
+          </div>
+        </li>
+        <li>
+          <span class="step-no">4</span>
+          <div>
+            <h3>Track it from your dashboard</h3>
+            <p>Mark chapters complete and pick up where you left off, from any device.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- JOIN / CTA -->
+  <section class="join" id="join">
+    <div class="wrap join-inner">
+      <h2>Start with three free lessons</h2>
+      <p>Create a free account to preview one lesson per subject, or go straight to a subscription plan for full access.</p>
+      <div class="join-actions">
+        <a href="auth.html" class="btn btn-primary">Create free account</a>
+        <a href="pricing.html" class="btn btn-ghost-light">View subscription plans</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-row">
+    <div class="footer-brand">
+      <img src="logo.png" alt="LearnKit" class="footer-logo">
+      <p>A subscription video platform teaching the grade 9/10 Nepal curriculum through practical builds.</p>
+    </div>
+    <div class="footer-links">
+      <div>
+        <h5>Platform</h5>
+        <a href="courses.html">Courses</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="auth.html">Student login</a>
+      </div>
+      <div>
+        <h5>Contact</h5>
+        <a href="mailto:hello@learnkit.com.np">hello@learnkit.com.np</a>
+        <a href="admin-login.html">Admin</a>
+      </div>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <p>&copy; <span id="year"></span> LearnKit. College project prototype — not a live commercial product.</p>
+  </div>
+</footer>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" aria-hidden="true">
+  <button class="lightbox-close" id="lightboxClose" aria-label="Close">&times;</button>
+  <img src="" alt="" id="lightboxImg">
+</div>
+
+<script src="auth.js"></script>
+<script src="script.js"></script>
+<script>lkRenderNavAuth('navAuth');</script>
+</body>
+</html>

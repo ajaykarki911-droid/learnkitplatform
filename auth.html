@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Log in or sign up — LearnKit</title>
+<meta name="icon" content="favicon.png">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600;8..60,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="grainbg" aria-hidden="true"></div>
+
+<header class="site-header">
+  <div class="wrap header-row">
+    <a href="index.html" class="brand">
+      <img src="logo.png" alt="LearnKit" class="brand-logo">
+    </a>
+    <nav class="main-nav" aria-label="Primary">
+      <a href="index.html#experiments">Sample lessons</a>
+      <a href="courses.html">Courses</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="index.html#story">Our story</a>
+    </nav>
+    <div class="header-actions"><span id="navAuth"></span></div>
+    <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main>
+  <section class="auth-section">
+    <div class="wrap auth-wrap">
+      <div class="auth-card">
+        <div class="auth-tabs">
+          <button class="auth-tab is-active" data-tab="signup">Create account</button>
+          <button class="auth-tab" data-tab="login">Log in</button>
+        </div>
+
+        <p class="auth-demo-note">Prototype demo — accounts are stored only in this browser, not on a server. Use any name/email, no real password needed.</p>
+
+        <form id="signupForm" class="auth-form">
+          <label for="suName">Name</label>
+          <input type="text" id="suName" placeholder="Your name" required>
+          <label for="suEmail">Email</label>
+          <input type="email" id="suEmail" placeholder="you@email.com" required>
+          <label for="suPassword">Password</label>
+          <input type="password" id="suPassword" placeholder="Choose a password" required minlength="4">
+          <button type="submit" class="btn btn-primary btn-full">Create account</button>
+        </form>
+
+        <form id="loginForm" class="auth-form" style="display:none;">
+          <label for="liEmail">Email</label>
+          <input type="email" id="liEmail" placeholder="you@email.com" required>
+          <label for="liPassword">Password</label>
+          <input type="password" id="liPassword" placeholder="Your password" required>
+          <button type="submit" class="btn btn-primary btn-full">Log in</button>
+        </form>
+
+        <p class="auth-note" id="authNote"></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-row">
+    <div class="footer-brand">
+      <img src="logo.png" alt="LearnKit" class="footer-logo">
+      <p>A subscription video platform teaching the grade 9/10 Nepal curriculum through practical builds.</p>
+    </div>
+    <div class="footer-links">
+      <div>
+        <h5>Platform</h5>
+        <a href="courses.html">Courses</a>
+        <a href="pricing.html">Pricing</a>
+      </div>
+      <div>
+        <h5>Contact</h5>
+        <a href="mailto:hello@learnkit.com.np">hello@learnkit.com.np</a>
+        <a href="admin-login.html">Admin</a>
+      </div>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <p>&copy; <span id="year"></span> LearnKit. College project prototype — not a live commercial product.</p>
+  </div>
+</footer>
+
+<script src="auth.js"></script>
+<script>
+document.getElementById('year').textContent = new Date().getFullYear();
+lkRenderNavAuth('navAuth');
+
+const params = new URLSearchParams(window.location.search);
+const presetPlan = params.get('plan');
+
+const tabs = document.querySelectorAll('.auth-tab');
+const signupForm = document.getElementById('signupForm');
+const loginForm = document.getElementById('loginForm');
+tabs.forEach(tab => {
+  tab.addEventListener('click', () => {
+    tabs.forEach(t => t.classList.remove('is-active'));
+    tab.classList.add('is-active');
+    const which = tab.getAttribute('data-tab');
+    signupForm.style.display = which === 'signup' ? 'flex' : 'none';
+    loginForm.style.display = which === 'login' ? 'flex' : 'none';
+  });
+});
+
+signupForm.addEventListener('submit', (e) => {
+  e.preventDefault();
+  const name = document.getElementById('suName').value.trim();
+  const email = document.getElementById('suEmail').value.trim();
+  if (!name || !email) return;
+  lkSignUp(name, email, presetPlan || 'free');
+  document.getElementById('authNote').textContent = 'Account created. Redirecting to your dashboard...';
+  setTimeout(() => { window.location.href = 'dashboard.html'; }, 700);
+});
+
+loginForm.addEventListener('submit', (e) => {
+  e.preventDefault();
+  const email = document.getElementById('liEmail').value.trim();
+  if (!email) return;
+  lkLogIn(email);
+  document.getElementById('authNote').textContent = 'Logged in. Redirecting to your dashboard...';
+  setTimeout(() => { window.location.href = 'dashboard.html'; }, 700);
+});
+
+if (presetPlan) {
+  document.getElementById('authNote').textContent = 'Signing up will start you on the ' + (LK_PLANS[presetPlan] ? LK_PLANS[presetPlan].name : presetPlan) + ' plan.';
+}
+</script>
+</body>
+</html>

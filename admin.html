@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin dashboard — LearnKit</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600;8..60,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="grainbg" aria-hidden="true"></div>
+
+<header class="site-header admin-header">
+  <div class="wrap header-row">
+    <a href="admin.html" class="brand">
+      <img src="logo.png" alt="LearnKit" class="brand-logo">
+      <span class="admin-badge">Admin</span>
+    </a>
+    <nav class="main-nav">
+      <a href="index.html">View site</a>
+    </nav>
+    <div class="header-actions">
+      <button class="btn btn-ghost btn-small" id="adminLogoutBtn">Log out</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div id="adminGate" class="page-hero" style="display:none;">
+    <div class="wrap">
+      <p class="kicker">Admin</p>
+      <h1>You need to log in</h1>
+      <p class="page-hero-sub">This page is for LearnKit staff only.</p>
+      <a href="admin-login.html" class="btn btn-primary">Go to admin login</a>
+    </div>
+  </div>
+
+  <div id="adminContent" style="display:none;">
+    <section class="page-hero">
+      <div class="wrap">
+        <p class="kicker">Admin dashboard</p>
+        <h1>LearnKit overview</h1>
+        <p class="page-hero-sub">Demo data below is static/local — this prototype has no live backend yet.</p>
+      </div>
+    </section>
+
+    <section class="admin-stats">
+      <div class="wrap stats-grid">
+        <div class="stat-card">
+          <p class="stat-num">428</p>
+          <p class="stat-label">Registered students</p>
+        </div>
+        <div class="stat-card">
+          <p class="stat-num">156</p>
+          <p class="stat-label">Active subscriptions</p>
+        </div>
+        <div class="stat-card">
+          <p class="stat-num">Rs 46,650</p>
+          <p class="stat-label">Revenue this month</p>
+        </div>
+        <div class="stat-card">
+          <p class="stat-num" id="statTopicCount">9</p>
+          <p class="stat-label">Published lessons</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="admin-section">
+      <div class="wrap">
+        <h2>Students</h2>
+        <p class="section-sub">Sample roster for demo purposes.</p>
+        <div class="table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr><th>Name</th><th>Email</th><th>Plan</th><th>Status</th><th>Joined</th></tr>
+            </thead>
+            <tbody id="studentsTbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="admin-section">
+      <div class="wrap">
+        <h2>Course library</h2>
+        <p class="section-sub">Lessons currently live on the Courses page, grouped by subject.</p>
+        <div class="table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr><th>Subject</th><th>Grade</th><th>Chapter</th><th>Title</th><th>Access</th></tr>
+            </thead>
+            <tbody id="libraryTbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="admin-section">
+      <div class="wrap">
+        <h2>Add a lesson</h2>
+        <p class="section-sub">Adds to this browser's local demo data only — for showing the admin flow, not a real content pipeline yet.</p>
+        <form id="addTopicForm" class="admin-form">
+          <div class="admin-form-row">
+            <label>Subject
+              <select id="atSubject">
+                <option value="math">Mathematics</option>
+                <option value="science">Science</option>
+                <option value="social">Social Studies</option>
+              </select>
+            </label>
+            <label>Grade
+              <select id="atGrade">
+                <option value="9">Grade 9</option>
+                <option value="10">Grade 10</option>
+              </select>
+            </label>
+            <label>Access
+              <select id="atFree">
+                <option value="false">Subscriber-only</option>
+                <option value="true">Free preview</option>
+              </select>
+            </label>
+          </div>
+          <label>Chapter<input type="text" id="atChapter" placeholder="e.g. Unit 4 — Light" required></label>
+          <label>Title<input type="text" id="atTitle" placeholder="Lesson title" required></label>
+          <label>Description<input type="text" id="atDesc" placeholder="One line about the lesson" required></label>
+          <label>YouTube video ID<input type="text" id="atVideo" placeholder="e.g. dQw4w9WgXcQ (the part after v= in the URL)" required></label>
+          <button type="submit" class="btn btn-primary">Add lesson</button>
+        </form>
+        <p class="auth-note" id="addTopicNote"></p>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-bottom">
+    <p>&copy; <span id="year"></span> LearnKit. College project prototype — not a live commercial product.</p>
+  </div>
+</footer>
+
+<script src="data.js"></script>
+<script src="auth.js"></script>
+<script>
+document.getElementById('year').textContent = new Date().getFullYear();
+
+if (!lkAdminIsLoggedIn()) {
+  document.getElementById('adminGate').style.display = 'block';
+} else {
+  document.getElementById('adminContent').style.display = 'block';
+
+  const demoStudents = [
+    { name: 'Aastha Shrestha', email: 'aastha.s@example.com', plan: 'Student Yearly', status: 'Active', joined: '2026-02-11' },
+    { name: 'Bibek Tamang', email: 'bibek.t@example.com', plan: 'Student Monthly', status: 'Active', joined: '2026-03-02' },
+    { name: 'Carina Gurung', email: 'carina.g@example.com', plan: 'Free Preview', status: 'Trial', joined: '2026-03-20' },
+    { name: 'Dipesh Rai', email: 'dipesh.r@example.com', plan: 'Student Monthly', status: 'Active', joined: '2026-01-29' },
+    { name: 'Esha Koirala', email: 'esha.k@example.com', plan: 'Student Monthly', status: 'Cancelled', joined: '2025-12-15' }
+  ];
+
+  document.getElementById('studentsTbody').innerHTML = demoStudents.map(s =>
+    '<tr><td>' + s.name + '</td><td>' + s.email + '</td><td>' + s.plan + '</td>' +
+    '<td><span class="status-pill status-' + s.status.toLowerCase() + '">' + s.status + '</span></td>' +
+    '<td>' + s.joined + '</td></tr>'
+  ).join('');
+
+  function renderLibrary() {
+    let rows = [];
+    let count = 0;
+    Object.keys(LK_SUBJECTS).forEach(key => {
+      const topics = lkAllTopics(key);
+      topics.forEach(t => {
+        count++;
+        rows.push(
+          '<tr><td>' + LK_SUBJECTS[key].name + '</td><td>Grade ' + t.grade + '</td><td>' + t.chapter + '</td><td>' + t.title + '</td>' +
+          '<td>' + (t.free ? '<span class="status-pill status-active">Free</span>' : '<span class="status-pill status-trial">Subscriber</span>') + '</td></tr>'
+        );
+      });
+    });
+    document.getElementById('libraryTbody').innerHTML = rows.join('');
+    document.getElementById('statTopicCount').textContent = count;
+  }
+  renderLibrary();
+
+  document.getElementById('addTopicForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const subject = document.getElementById('atSubject').value;
+    const grade = parseInt(document.getElementById('atGrade').value, 10);
+    const free = document.getElementById('atFree').value === 'true';
+    const chapter = document.getElementById('atChapter').value.trim();
+    const title = document.getElementById('atTitle').value.trim();
+    const desc = document.getElementById('atDesc').value.trim();
+    const videoId = document.getElementById('atVideo').value.trim();
+    if (!chapter || !title || !desc || !videoId) return;
+
+    const extra = JSON.parse(localStorage.getItem('lk_extra_topics') || '{}');
+    if (!extra[subject]) extra[subject] = [];
+    extra[subject].push({
+      id: 'extra-' + Date.now(),
+      grade: grade,
+      chapter: chapter,
+      title: title,
+      description: desc,
+      videoId: videoId,
+      free: free
+    });
+    localStorage.setItem('lk_extra_topics', JSON.stringify(extra));
+
+    document.getElementById('addTopicNote').textContent = 'Lesson added to ' + LK_SUBJECTS[subject].name + '. Visible on the Courses page in this browser.';
+    document.getElementById('addTopicForm').reset();
+    renderLibrary();
+  });
+
+  document.getElementById('adminLogoutBtn').addEventListener('click', () => {
+    lkAdminLogOut();
+    window.location.href = 'admin-login.html';
+  });
+}
+</script>
+</body>
+</html>

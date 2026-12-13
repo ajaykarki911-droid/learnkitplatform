@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Courses — LearnKit</title>
+<meta name="description" content="Grade 9 and 10 Maths, Science and Social Studies lessons, each pairing a short build-along video with a one-page guide.">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600;8..60,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="grainbg" aria-hidden="true"></div>
+
+<header class="site-header">
+  <div class="wrap header-row">
+    <a href="index.html" class="brand">
+      <img src="logo.png" alt="LearnKit" class="brand-logo">
+    </a>
+    <nav class="main-nav" aria-label="Primary">
+      <a href="index.html#experiments">Sample lessons</a>
+      <a href="courses.html" class="is-active">Courses</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="index.html#story">Our story</a>
+    </nav>
+    <div class="header-actions">
+      <span id="navAuth"></span>
+    </div>
+    <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main>
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="kicker">Courses</p>
+      <h1>Grade 9 &amp; 10, three subjects, one video per concept</h1>
+      <p class="page-hero-sub">Free preview on your first lesson in every subject. Subscribe for full access to every chapter.</p>
+      <p class="plan-banner" id="planBanner"></p>
+    </div>
+  </section>
+
+  <section class="course-browser">
+    <div class="wrap">
+
+      <div class="subject-tabs" id="subjectTabs" role="tablist" aria-label="Subjects">
+        <button class="subject-tab is-active" data-subject="math" role="tab" aria-selected="true">Mathematics</button>
+        <button class="subject-tab" data-subject="science" role="tab" aria-selected="false">Science</button>
+        <button class="subject-tab" data-subject="social" role="tab" aria-selected="false">Social Studies</button>
+      </div>
+
+      <div class="grade-filter" id="gradeFilter">
+        <span class="grade-label">Grade:</span>
+        <button class="grade-pill is-active" data-grade="all">All</button>
+        <button class="grade-pill" data-grade="9">Grade 9</button>
+        <button class="grade-pill" data-grade="10">Grade 10</button>
+      </div>
+
+      <p class="subject-blurb" id="subjectBlurb"></p>
+
+      <div class="topic-list" id="topicList"><!-- injected --></div>
+
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-row">
+    <div class="footer-brand">
+      <img src="logo.png" alt="LearnKit" class="footer-logo">
+      <p>A subscription video platform teaching the grade 9/10 Nepal curriculum through practical builds.</p>
+    </div>
+    <div class="footer-links">
+      <div>
+        <h5>Platform</h5>
+        <a href="courses.html">Courses</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="auth.html">Student login</a>
+      </div>
+      <div>
+        <h5>Contact</h5>
+        <a href="mailto:hello@learnkit.com.np">hello@learnkit.com.np</a>
+        <a href="admin-login.html">Admin</a>
+      </div>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <p>&copy; <span id="year"></span> LearnKit. College project prototype — not a live commercial product.</p>
+  </div>
+</footer>
+
+<!-- VIDEO MODAL -->
+<div class="lightbox video-modal" id="videoModal" aria-hidden="true">
+  <button class="lightbox-close" id="videoModalClose" aria-label="Close">&times;</button>
+  <div class="video-modal-body">
+    <div class="video-frame-wrap" id="videoFrameWrap"><!-- iframe injected --></div>
+    <div class="video-modal-info">
+      <h3 id="videoModalTitle"></h3>
+      <p id="videoModalDesc"></p>
+      <button class="btn btn-primary btn-small" id="markCompleteBtn">Mark as complete</button>
+    </div>
+  </div>
+</div>
+
+<!-- LOCKED MODAL -->
+<div class="lightbox" id="lockedModal" aria-hidden="true">
+  <button class="lightbox-close" id="lockedModalClose" aria-label="Close">&times;</button>
+  <div class="locked-card">
+    <h3>This lesson is part of a subscription</h3>
+    <p>You've used your free preview for this subject. Subscribe to unlock every chapter in Maths, Science and Social Studies.</p>
+    <a href="pricing.html" class="btn btn-primary">See plans</a>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script src="auth.js"></script>
+<script src="courses.js"></script>
+<script>
+document.getElementById('year').textContent = new Date().getFullYear();
+lkRenderNavAuth('navAuth');
+</script>
+</body>
+</html>

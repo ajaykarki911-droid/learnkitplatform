@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin login — LearnKit</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600;8..60,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="grainbg" aria-hidden="true"></div>
+
+<header class="site-header">
+  <div class="wrap header-row">
+    <a href="index.html" class="brand">
+      <img src="logo.png" alt="LearnKit" class="brand-logo">
+    </a>
+    <nav class="main-nav" aria-label="Primary">
+      <a href="index.html">Home</a>
+      <a href="courses.html">Courses</a>
+    </nav>
+    <div class="header-actions"></div>
+    <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main>
+  <section class="auth-section">
+    <div class="wrap auth-wrap">
+      <div class="auth-card">
+        <h2 class="admin-login-title">Admin login</h2>
+        <p class="auth-demo-note">Prototype demo credentials — <strong>admin@learnkit.com.np</strong> / <strong>learnkit2026</strong>. Shown here only because this is a non-production student project.</p>
+
+        <form id="adminForm" class="auth-form">
+          <label for="adEmail">Email</label>
+          <input type="email" id="adEmail" placeholder="admin@learnkit.com.np" required>
+          <label for="adPassword">Password</label>
+          <input type="password" id="adPassword" placeholder="Password" required>
+          <button type="submit" class="btn btn-primary btn-full">Log in</button>
+        </form>
+        <p class="auth-note" id="adminNote"></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-row">
+    <div class="footer-brand">
+      <img src="logo.png" alt="LearnKit" class="footer-logo">
+      <p>A subscription video platform teaching the grade 9/10 Nepal curriculum through practical builds.</p>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <p>&copy; <span id="year"></span> LearnKit. College project prototype — not a live commercial product.</p>
+  </div>
+</footer>
+
+<script src="auth.js"></script>
+<script>
+document.getElementById('year').textContent = new Date().getFullYear();
+
+document.getElementById('adminForm').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const email = document.getElementById('adEmail').value.trim();
+  const password = document.getElementById('adPassword').value;
+  if (lkAdminLogIn(email, password)) {
+    document.getElementById('adminNote').textContent = 'Logged in. Redirecting...';
+    setTimeout(() => { window.location.href = 'admin.html'; }, 500);
+  } else {
+    document.getElementById('adminNote').textContent = 'Incorrect email or password.';
+  }
+});
+</script>
+</body>
+</html>

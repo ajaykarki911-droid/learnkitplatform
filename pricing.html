@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pricing — LearnKit</title>
+<meta name="description" content="LearnKit subscription plans for students and schools — grade 9/10 Maths, Science and Social Studies video lessons.">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600;8..60,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="grainbg" aria-hidden="true"></div>
+
+<header class="site-header">
+  <div class="wrap header-row">
+    <a href="index.html" class="brand">
+      <img src="logo.png" alt="LearnKit" class="brand-logo">
+    </a>
+    <nav class="main-nav" aria-label="Primary">
+      <a href="index.html#experiments">Sample lessons</a>
+      <a href="courses.html">Courses</a>
+      <a href="pricing.html" class="is-active">Pricing</a>
+      <a href="index.html#story">Our story</a>
+    </nav>
+    <div class="header-actions">
+      <span id="navAuth"></span>
+    </div>
+    <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main>
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="kicker">Pricing</p>
+      <h1>Less than one tuition class a month</h1>
+      <p class="page-hero-sub">Every plan covers all three subjects. Yearly saves about 30% over paying monthly.</p>
+    </div>
+  </section>
+
+  <section class="pricing-grid-section">
+    <div class="wrap">
+      <div class="pricing-grid">
+
+        <div class="price-card">
+          <h3>Free Preview</h3>
+          <p class="price-amount">Rs 0</p>
+          <p class="price-period">forever</p>
+          <ul class="price-features">
+            <li>1 free lesson per subject</li>
+            <li>Access on any device</li>
+            <li>No payment details needed</li>
+          </ul>
+          <button class="btn btn-ghost btn-full" data-plan="free">Start free</button>
+        </div>
+
+        <div class="price-card is-popular">
+          <span class="price-popular-badge">Most popular</span>
+          <h3>Student Monthly</h3>
+          <p class="price-amount">Rs 299</p>
+          <p class="price-period">per month</p>
+          <ul class="price-features">
+            <li>Full access to Maths, Science &amp; Social Studies</li>
+            <li>Grade 9 and grade 10 chapters</li>
+            <li>Progress tracking dashboard</li>
+            <li>Cancel anytime</li>
+          </ul>
+          <button class="btn btn-primary btn-full" data-plan="monthly">Subscribe monthly</button>
+        </div>
+
+        <div class="price-card">
+          <h3>Student Yearly</h3>
+          <p class="price-amount">Rs 2,499</p>
+          <p class="price-period">per year &middot; save ~30%</p>
+          <ul class="price-features">
+            <li>Everything in Student Monthly</li>
+            <li>Downloadable one-page guides (PDF)</li>
+            <li>Priority access to new chapters</li>
+          </ul>
+          <button class="btn btn-ghost btn-full" data-plan="yearly">Subscribe yearly</button>
+        </div>
+
+        <div class="price-card">
+          <h3>School Partner</h3>
+          <p class="price-amount">Custom</p>
+          <p class="price-period">per school, per year</p>
+          <ul class="price-features">
+            <li>Bulk student licenses</li>
+            <li>Teacher dashboard &amp; usage reports</li>
+            <li>Curriculum mapping support</li>
+          </ul>
+          <a href="mailto:hello@learnkit.com.np?subject=School%20partnership" class="btn btn-ghost btn-full">Talk to us</a>
+        </div>
+
+      </div>
+
+      <p class="pricing-note" id="pricingNote"></p>
+    </div>
+  </section>
+
+  <section class="faq">
+    <div class="wrap">
+      <h2>Questions schools and parents ask</h2>
+      <div class="faq-grid">
+        <div class="faq-item">
+          <h4>Do I need to buy anything else?</h4>
+          <p>No. Every build uses items already at home or easy to find locally — the subscription is the only cost.</p>
+        </div>
+        <div class="faq-item">
+          <h4>Can I cancel anytime?</h4>
+          <p>Yes, monthly and yearly plans can be cancelled from your dashboard with no penalty.</p>
+        </div>
+        <div class="faq-item">
+          <h4>Is this mapped to the SEE syllabus?</h4>
+          <p>Each chapter is tagged with its grade and curriculum unit so it slots into what's already being taught.</p>
+        </div>
+        <div class="faq-item">
+          <h4>How do schools pay?</h4>
+          <p>School Partner plans are billed per school, not per family — reach out and we'll work out a per-student rate.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-row">
+    <div class="footer-brand">
+      <img src="logo.png" alt="LearnKit" class="footer-logo">
+      <p>A subscription video platform teaching the grade 9/10 Nepal curriculum through practical builds.</p>
+    </div>
+    <div class="footer-links">
+      <div>
+        <h5>Platform</h5>
+        <a href="courses.html">Courses</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="auth.html">Student login</a>
+      </div>
+      <div>
+        <h5>Contact</h5>
+        <a href="mailto:hello@learnkit.com.np">hello@learnkit.com.np</a>
+        <a href="admin-login.html">Admin</a>
+      </div>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <p>&copy; <span id="year"></span> LearnKit. College project prototype — not a live commercial product.</p>
+  </div>
+</footer>
+
+<script src="auth.js"></script>
+<script>
+document.getElementById('year').textContent = new Date().getFullYear();
+lkRenderNavAuth('navAuth');
+
+document.querySelectorAll('[data-plan]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const plan = btn.getAttribute('data-plan');
+    const user = lkGetUser();
+    if (!user) {
+      window.location.href = 'auth.html?plan=' + plan;
+      return;
+    }
+    lkSetPlan(plan);
+    document.getElementById('pricingNote').textContent =
+      'You are now on the ' + (LK_PLANS[plan] ? LK_PLANS[plan].name : plan) + ' plan. Heading to your dashboard...';
+    setTimeout(() => { window.location.href = 'dashboard.html'; }, 900);
+  });
+});
+</script>
+</body>
+</html>
