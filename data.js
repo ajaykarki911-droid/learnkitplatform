@@ -54,7 +54,7 @@ const LK_SUBJECTS = {
         chapter: "Unit 3 — Force and Motion",
         title: "Newton's First Law of Motion",
         description: "Why objects at rest stay at rest — the law behind the balloon car build in our experiment guides.",
-        videoId: "Q0T2zjmvvA0",
+        videoId: "WvX0ykafv0E",
         free: true
       },
       {
